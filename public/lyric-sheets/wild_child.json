@@ -1,0 +1,77 @@
+{
+  "sections": [
+    {
+      "part": "intro",
+      "bars": 8
+    },
+    {
+      "part": "verse",
+      "bars": 8,
+      "lyrics": [
+        "I'm just a stranger",
+        "With a twisted smile and I'm wondering",
+        "Your heart is in danger",
+        "Come close now, let me tell you a lie"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 8,
+      "lyrics": [
+        "Wild child",
+        "You got me runnin' through the turnstile",
+        "Baby girl, we better make it worthwhile",
+        "You're gonna get my love today, yeah"
+      ]
+    },
+    {
+      "part": "verse",
+      "bars": 8,
+      "lyrics": [
+        "You are a sweet dream",
+        "With a tender heart and a beautiful smile",
+        "But things aren't what they seem",
+        "So I'll let you go and dream for a while"
+      ],
+      "notes": "Right away"
+    },
+    {
+      "part": "chorus",
+      "bars": 8,
+      "lyrics": [
+        "Wild child",
+        "You got me coming outta exile",
+        "Baby girl, you know I'm liking your style",
+        "You're gonna get my love today, yeah"
+      ]
+    },
+    {
+      "part": "guitarSolo",
+      "bars": 8
+    },
+    {
+      "part": "bridge",
+      "bars": 8,
+      "lyrics": [
+        "I just wanna hold you at the end of every day",
+        "Girl, I want to please you, oh, I'm needing you to stay",
+        "The Sun is gonna shine if you would just come out and play",
+        "Baby, won't you show me your wild child ways?"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 16,
+      "lyrics": [
+        "Wild child",
+        "You got me runnin' through the turnstile",
+        "Baby girl, we better make it worthwhile",
+        "You're gonna get my love today, yeah",
+        "Wild child",
+        "You got me coming outta exile",
+        "Baby girl, you know I'm liking your style",
+        "You're gonna get my love today, yeah"
+      ]
+    }
+  ]
+}

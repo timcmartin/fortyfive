@@ -1,0 +1,88 @@
+{
+  "sections": [
+    {
+      "part": "intro",
+      "bars": "open",
+      "notes": "Tim will cue vocals"
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "One pill makes you larger",
+        "And one pill makes you small",
+        "And the ones that mother gives you",
+        "Don't do anything at all",
+        "Go ask Alice",
+        "When she's ten feet tall"
+      ]
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "And if you go chasing rabbits",
+        "And you know you're going to fall",
+        "Tell 'em a hookah-smoking caterpillar",
+        "Has given you the call",
+        "Call Alice",
+        "When she was just small"
+      ]
+    },
+    {
+      "part": "bridge",
+      "bars": 12,
+      "lyrics": [
+        "When the men on the chessboard",
+        "Get up and tell you where to go",
+        "And you've just had some kind of mushroom",
+        "And your mind is moving low",
+        "Go ask Alice",
+        "I think she'll know"
+      ]
+    },
+    {
+      "part": "verse",
+      "bars": 16,
+      "lyrics": [
+        "When logic and proportion",
+        "Have fallen sloppy dead",
+        "And the White Knight is talking backwards",
+        "And the Red Queen's off with her head",
+        "Remember what the dormouse said",
+        "Feed your head",
+        "Feed your head"
+      ]
+    },
+    {
+      "part": "guitarSolo",
+      "bars": "open",
+      "notes": "Tim will cue end"
+    },
+    {
+      "part": "bridge",
+      "bars": 12,
+      "lyrics": [
+        "When the men on the chessboard",
+        "Get up and tell you where to go",
+        "And you've just had some kind of mushroom",
+        "And your mind is moving low",
+        "Go ask Alice",
+        "I think she'll know"
+      ]
+    },
+    {
+      "part": "verse",
+      "bars": 16,
+      "lyrics": [
+        "When logic and proportion",
+        "Have fallen sloppy dead",
+        "And the White Knight is talking backwards",
+        "And the Red Queen's off with her head",
+        "Remember what the dormouse said",
+        "Feed your head",
+        "Feed your head"
+      ]
+    }
+  ]
+}

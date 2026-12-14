@@ -1,0 +1,136 @@
+{
+  "sections": [
+    {
+      "part": "intro",
+      "bars": 4,
+      "notes": "No false intro - guitar riff starts, half time.",
+      "lyrics": ["This is what a woman wants"]
+    },
+    {
+      "part": "verse",
+      "bars": 8,
+      "lyrics": [
+        "Any man of mine better be proud of me",
+        "Even when I'm ugly, he still better love me",
+        "And I can be late for a date that's fine",
+        "But he better be on time",
+        "Any man of mine'll say it fits just right",
+        "When last year's dress is just a little too tight",
+        "And anything I do or say better be okay",
+        "When I have a bad hair day"
+      ],
+      "notes": "First half just drums, guitar in 2nd half"
+    },
+    {
+      "part": "preChorus",
+      "bars": 4,
+      "lyrics": [
+        "And if I change my mind",
+        "A million times",
+        "I want to hear him say",
+        "Yeah (yeah), yeah (yeah), yeah, I like it that way"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 17,
+      "lyrics": [
+        "Any man of mine better walk the line",
+        "Better show me a teasin' squeezin' pleasin' kinda time",
+        "I need a man who knows, how the story goes",
+        "He's gotta be a heartbeatin' fine treatin'",
+        "Breathtakin' earthquakin' kind",
+        "Any man of mine"
+      ],
+      "notes": "Double time."
+    },
+    {
+      "part": "instrumental",
+      "bars": 2,
+      "notes": "Guitar break - back to half time"
+    },
+    {
+      "part": "verse",
+      "bars": 4,
+      "lyrics": [
+        "Well any man of mine better disagree",
+        "When I say another woman's lookin' better than me",
+        "And when I cook him dinner and I burn it black",
+        "He better say, mm, I like it like that, yeah"
+      ]
+    },
+    {
+      "part": "preChorus",
+      "bars": 5,
+      "lyrics": [
+        "And if I change my mind",
+        "A million times",
+        "I want to hear him say",
+        "Yeah (yeah), yeah (yeah), yeah, I like it that way"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 17,
+      "lyrics": [
+        "Any man of mine better walk the line",
+        "Better show me a teasin' squeezin' pleasin' kinda time",
+        "I need a man who knows, how the story goes",
+        "He's gotta be a heartbeatin' fine treatin'",
+        "Breathtakin' earthquakin' kind",
+        "Any man of mine"
+      ],
+      "notes": "Double time."
+    },
+    {
+      "part": "guitarSolo",
+      "bars": 6
+    },
+    {
+      "part": "bridge",
+      "bars": 7,
+      "lyrics": [
+        "Let me hear you say yeah (yeah), yeah (yeah)",
+        "Yeah, I like it that way",
+        "Any man",
+        "Any man",
+        "Any man"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 18,
+      "lyrics": [
+        "Any man of mine better walk the line",
+        "Better show me a teasin' squeezin' pleasin' kinda time",
+        "I need a man who knows, how the story goes",
+        "He's gotta be a heartbeatin' fine treatin'",
+        "Breathtakin' earthquakin' kind",
+        "Any man of mine"
+      ]
+    },
+    {
+      "part": "outro",
+      "bars": 12,
+      "notes": "Guitar Riff out",
+      "lyrics": [
+        "Ooh, ah",
+        "Woo",
+        "Ooh, ah",
+        "You gotta shimmy shake",
+        "Make the earth quake",
+        "Kick, turn, stomp, stomp, then you jump",
+        "Heel to toe, do si do",
+        "'Til your boots want to break",
+        "'Til your feet and your back ache",
+        "Keep it movin' 'til you just can't take anymore",
+        "Come on everybody on the floor",
+        "One two, a-three four",
+        "Hup, two, hup, woo",
+        "Mmhmm",
+        "If you want to be a man of mine, that's right, woo",
+        "This is what a woman wants"
+      ]
+    }
+  ]
+}

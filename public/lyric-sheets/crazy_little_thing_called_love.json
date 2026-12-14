@@ -1,0 +1,103 @@
+{
+  "sections": [
+    {
+      "part": "intro",
+      "bars": 4,
+      "notes": "Guitar starts"
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "This thing called love",
+        "I just can't handle it",
+        "This thing called love",
+        "I must get 'round to it",
+        "I ain't ready",
+        "Crazy little thing called love"
+      ]
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "This thing (this thing) called love (called love)",
+        "It cries (like a baby), in a cradle all night",
+        "It swings (woo), it jives (woo)",
+        "Shakes all over like a jellyfish",
+        "I kinda like it",
+        "Crazy little thing called love"
+      ]
+    },
+    {
+      "part": "bridge",
+      "bars": 8,
+      "lyrics": [
+        "There goes my baby",
+        "She knows how to rock and roll",
+        "She drives me crazy",
+        "She gives me hot and cold fever",
+        "She leaves me in a cool, cool sweat"
+      ]
+    },
+    {
+      "part": "interlude",
+      "bars": 4
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "I gotta be cool, relax",
+        "Get hip and get on my tracks",
+        "Take a back seat, hitchhike",
+        "And take a long ride on my motorbike",
+        "Until I'm ready",
+        "Crazy little thing called love"
+      ]
+    },
+    {
+      "part": "guitarSolo",
+      "bars": 12
+    },
+    {
+      "part": "verse",
+      "bars": 12,
+      "lyrics": [
+        "I gotta be cool, relax",
+        "Get hip and get on my tracks",
+        "Take a back seat, hitchhike",
+        "And take a long ride on my motorbike",
+        "Until I'm ready (ready Freddie)",
+        "Crazy little thing called love"
+      ],
+      "notes": "Vocals alone"
+    },
+    {
+      "part": "verse",
+      "bars": 11,
+      "lyrics": [
+        "This thing called love",
+        "I just can't handle it",
+        "This thing called love",
+        "I must get 'round to it",
+        "I ain't ready",
+        "Crazy little thing called love"
+      ]
+    },
+    {
+      "part": "outro",
+      "bars": 12,
+      "lyrics": [
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)",
+        "Crazy little thing called love (yeah, yeah)"
+      ]
+    }
+  ]
+}

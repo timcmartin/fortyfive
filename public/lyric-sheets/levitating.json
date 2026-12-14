@@ -1,0 +1,157 @@
+{
+  "sections": [
+    {
+      "part": "intro",
+      "bars": 4
+    },
+    {
+      "part": "verse",
+      "bars": 8,
+      "lyrics": [
+        "If you wanna run away with me, I know a galaxy",
+        "And I can take you for a ride",
+        "I had a premonition that we fell into a rhythm",
+        "Where the music don't stop for life",
+        "Glitter in the sky, glitter in my eyes",
+        "Shining just the way I like",
+        "If you're feeling like you need a little bit of company",
+        "You met me at the perfect time (hey)"
+      ]
+    },
+    {
+      "part": "preChorus",
+      "bars": 4,
+      "lyrics": [
+        "You want me, I want you, baby",
+        "My sugarboo, I'm levitating",
+        "The Milky Way, we're renegading",
+        "Yeah, yeah, yeah, yeah, yeah"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 8,
+      "lyrics": [
+        "I got you, moonlight, you're my starlight",
+        "I need you all night, come on, dance with me",
+        "I'm levitating",
+        "You, moonlight, you're my starlight (you're the moonlight)",
+        "I need you all night, come on, dance with me",
+        "I'm levitating"
+      ]
+    },
+    {
+      "part": "interlude",
+      "bars": 2
+    },
+    {
+      "part": "verse",
+      "bars": 8,
+      "lyrics": [
+        "I believe that you're for me, I feel it in our energy",
+        "I see us written in the stars",
+        "We can go wherever, so let′s do it now or never, baby",
+        "Nothing's ever, ever too far",
+        "Glitter in the sky, glitter in our eyes",
+        "Shining just the way we are",
+        "I feel like we′re forever, every time we get together",
+        "But whatever, let's get lost on Mars"
+      ]
+    },
+    {
+      "part": "preChorus",
+      "bars": 4,
+      "lyrics": [
+        "You want me, I want you, baby",
+        "My sugarboo, I'm levitating",
+        "The Milky Way, we're renegading",
+        "Yeah, yeah, yeah, yeah, yeah"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 8,
+      "lyrics": [
+        "I got you, moonlight, you're my starlight",
+        "I need you all night, come on, dance with me",
+        "I'm levitating",
+        "You, moonlight, you're my starlight (you're the moonlight)",
+        "I need you all night, come on, dance with me",
+        "I'm levitating"
+      ]
+    },
+    {
+      "part": "bridge",
+      "bars": 8,
+      "lyrics": [
+        "You can fly away with me tonight",
+        "You can fly away with me tonight",
+        "Baby, let me take you for a ride",
+        "Yeah, yeah, yeah, yeah, yeah",
+        "I'm levitating (whoo)",
+        "You can fly away with me tonight",
+        "You can fly away with me tonight",
+        "Baby, let me take you for a ride",
+        "Yeah, yeah, yeah, yeah, yeah"
+      ]
+    },
+    {
+      "part": "break",
+      "bars": 8,
+      "lyrics": [
+        "My love is like a rocket, watch it blast off (whoo)",
+        "And I'm feeling so electric, dance my arse off",
+        "And even if I wanted to, I can't stop",
+        "Yeah, yeah, yeah, yeah, yeah",
+        "My love is like a rocket, watch it blast off (whoo)",
+        "And I'm feeling so electric, dance my arse off",
+        "And even if I wanted to, I can't stop",
+        "Yeah, yeah, yeah, yeah, yeah"
+      ]
+    },
+    {
+      "part": "preChorus",
+      "bars": 4,
+      "lyrics": [
+        "You want me, I want you, baby",
+        "My sugarboo, I'm levitating",
+        "The Milky Way, we're renegading"
+      ],
+      "notes": "With chords, drums sparse"
+    },
+    {
+      "part": "chorus",
+      "bars": 4,
+      "lyrics": [
+        "I got you (yeah), moonlight, you're my starlight",
+        "I need you all night (all night), come on, dance with me (let's go)",
+        "I'm levitating (whoo)"
+      ],
+      "notes": "Band out "
+    },
+    {
+      "part": "bridge",
+      "bars": 8,
+      "lyrics": [
+        "You can fly away with me tonight",
+        "You can fly away with me tonight",
+        "Baby, let me take you for a ride",
+        "Yeah, yeah, yeah, yeah, yeah",
+        "I'm levitating (whoo)",
+        "You can fly away with me tonight",
+        "You can fly away with me tonight",
+        "Baby, let me take you for a ride",
+        "Yeah, yeah, yeah, yeah, yeah"
+      ]
+    },
+    {
+      "part": "chorus",
+      "bars": 4,
+      "lyrics": [
+        "I got you, moonlight, you're my starlight",
+        "I need you all night, come on, dance with me",
+        "I'm levitating"
+      ]
+    }
+  ]
+}
