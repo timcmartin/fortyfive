@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import {
+  getOfflineLyricSheet,
+  getOfflinePerformanceSets,
+} from "@/lib/offlinePerformance";
 
 function validateSheet(data, songId) {
   if (
@@ -40,6 +44,10 @@ export function useLyricSheets() {
     const loadAvailableIds = async () => {
       const ids = new Set();
       const errors = [];
+      const offlineSets = await getOfflinePerformanceSets();
+      offlineSets.forEach((set) =>
+        Object.keys(set.lyricSheets ?? {}).forEach((songId) => ids.add(songId)),
+      );
 
       try {
         const response = await fetch("/lyric-sheets/index.json");
@@ -73,7 +81,11 @@ export function useLyricSheets() {
 
       if (!mounted) return;
       setLyricSheetIds([...ids]);
-      setIndexError(errors.length > 0 ? errors.join("; ") : null);
+      setIndexError(
+        errors.length > 0 && offlineSets.length === 0
+          ? errors.join("; ")
+          : null,
+      );
       setLyricSheetIndexLoaded(true);
     };
 
@@ -97,34 +109,42 @@ export function useLyricSheets() {
 
     const request = (async () => {
       let sheet = null;
+      let databaseError = null;
+      let databaseReadSucceeded = false;
+      let offlineSheetFound = false;
       if (supabase) {
-        const { data, error } = await supabase
-          .from("lyric_sheets")
-          .select("sections, revision, updated_at")
-          .eq("song_id", songId)
-          .maybeSingle();
-        if (error) throw error;
-        if (data) {
-          sheetRevisions.current[songId] = data.revision;
-          setLyricSheetRevisions((current) => ({
-            ...current,
-            [songId]: data.revision,
-          }));
-          setLyricSheetUpdatedAt((current) => ({
-            ...current,
-            [songId]: data.updated_at,
-          }));
-          sheet = { sections: data.sections };
-        } else {
-          sheetRevisions.current[songId] = null;
-          setLyricSheetRevisions((current) => ({
-            ...current,
-            [songId]: null,
-          }));
-          setLyricSheetUpdatedAt((current) => ({
-            ...current,
-            [songId]: null,
-          }));
+        try {
+          const { data, error } = await supabase
+            .from("lyric_sheets")
+            .select("sections, revision, updated_at")
+            .eq("song_id", songId)
+            .maybeSingle();
+          if (error) throw error;
+          databaseReadSucceeded = true;
+          if (data) {
+            sheetRevisions.current[songId] = data.revision;
+            setLyricSheetRevisions((current) => ({
+              ...current,
+              [songId]: data.revision,
+            }));
+            setLyricSheetUpdatedAt((current) => ({
+              ...current,
+              [songId]: data.updated_at,
+            }));
+            sheet = { sections: data.sections };
+          } else {
+            sheetRevisions.current[songId] = null;
+            setLyricSheetRevisions((current) => ({
+              ...current,
+              [songId]: null,
+            }));
+            setLyricSheetUpdatedAt((current) => ({
+              ...current,
+              [songId]: null,
+            }));
+          }
+        } catch (error) {
+          databaseError = error;
         }
       }
 
@@ -138,7 +158,21 @@ export function useLyricSheets() {
           ...current,
           [songId]: null,
         }));
-        sheet = await loadStaticSheet(songId);
+        if (databaseError || !supabase) {
+          const offlineSheet = await getOfflineLyricSheet(songId);
+          if (offlineSheet.found) {
+            offlineSheetFound = true;
+            sheet = offlineSheet.sheet;
+          }
+        }
+        if (!sheet && databaseReadSucceeded) {
+          sheet = await loadStaticSheet(songId);
+        } else if (!sheet && !offlineSheetFound) {
+          sheet = await loadStaticSheet(songId);
+        }
+        if (!sheet && databaseError && !offlineSheetFound) {
+          throw databaseError;
+        }
       }
       if (sheet) {
         validateSheet(sheet, songId);

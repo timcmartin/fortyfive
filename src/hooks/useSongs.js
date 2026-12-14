@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { getOfflinePerformanceSets } from "@/lib/offlinePerformance";
 
 function validateSong(song) {
   if (
@@ -51,6 +52,18 @@ function overlayDatabaseSongs(staticSongs, records) {
   return [...songsById.values()];
 }
 
+function overlayOfflineSongs(songs, offlineSets) {
+  const songsById = new Map(songs.map((song) => [song.id, song]));
+  for (const set of [...offlineSets].sort(
+    (first, second) => Date.parse(first.savedAt) - Date.parse(second.savedAt),
+  )) {
+    for (const song of set.songs ?? []) {
+      songsById.set(song.id, song);
+    }
+  }
+  return [...songsById.values()];
+}
+
 export function useSongs(userId) {
   const [songs, setSongs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -62,8 +75,13 @@ export function useSongs(userId) {
     const loadSongs = async () => {
       try {
         const staticSongs = await loadStaticSongs();
+        const offlineSets = await getOfflinePerformanceSets();
+        const songsWithOfflineContent = overlayOfflineSongs(
+          staticSongs,
+          offlineSets,
+        );
         if (!supabase) {
-          if (active) setSongs(staticSongs);
+          if (active) setSongs(songsWithOfflineContent);
           return;
         }
 
@@ -72,10 +90,12 @@ export function useSongs(userId) {
             .from("songs")
             .select("song_id,song,deleted");
           if (queryError) throw queryError;
-          if (active) setSongs(overlayDatabaseSongs(staticSongs, data));
+          if (active) {
+            setSongs(overlayDatabaseSongs(songsWithOfflineContent, data));
+          }
         } catch (databaseLoadError) {
           if (!active) return;
-          setSongs(staticSongs);
+          setSongs(songsWithOfflineContent);
           setDatabaseError(databaseLoadError.message);
         }
       } catch (loadError) {

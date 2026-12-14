@@ -9,16 +9,23 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  Download,
   ListMusic,
   LogIn,
   LogOut,
   Music2,
+  Trash2,
   X,
 } from "lucide-react";
 import { MetronomeControl } from "./MetronomeControl";
 import { PerformanceLyrics } from "./PerformanceLyrics";
 import { PerformanceSetListDrawer } from "./PerformanceSetListDrawer";
 import { useScreenWakeLock } from "../hooks/useScreenWakeLock";
+import {
+  getOfflinePerformanceSets,
+  removeOfflinePerformanceSet,
+  saveOfflinePerformanceSet,
+} from "../lib/offlinePerformance";
 
 const PdfChartViewer = lazy(() =>
   import("./PdfChartViewer").then((module) => ({
@@ -36,6 +43,7 @@ export function PerformanceView({
   setDatabaseError,
   sheetIndexError,
   lyricSheetIds,
+  lyricSheetIndexLoaded,
   lyricSheets,
   lyricSheetRevisions,
   lyricSheetUpdatedAt,
@@ -86,6 +94,9 @@ export function PerformanceView({
   const [signInEmail, setSignInEmail] = useState("");
   const [signInPassword, setSignInPassword] = useState("");
   const [signInError, setSignInError] = useState(null);
+  const [offlineSets, setOfflineSets] = useState([]);
+  const [offlineAction, setOfflineAction] = useState(false);
+  const [offlineError, setOfflineError] = useState(null);
   const { status: wakeLockStatus, error: wakeLockError } =
     useScreenWakeLock();
   const isIndividualSong = selectedSet === "individual";
@@ -130,6 +141,23 @@ export function PerformanceView({
   const chartIndex =
     chartSelection.songId === song?.id ? chartSelection.index : 0;
   const chartUrl = chartUrls[chartIndex];
+  const savedOfflineSet = offlineSets.find(
+    (offlineSet) => offlineSet.id === selectedSet,
+  );
+
+  useEffect(() => {
+    let active = true;
+    getOfflinePerformanceSets()
+      .then((savedSets) => {
+        if (active) setOfflineSets(savedSets);
+      })
+      .catch((error) => {
+        if (active) setOfflineError(error.message);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (song) void loadLyricSheet(song.id);
@@ -208,6 +236,67 @@ export function PerformanceView({
     );
   };
 
+  const handleSaveOfflineSet = async () => {
+    if (!selectedSetData) return;
+    setOfflineAction(true);
+    setOfflineError(null);
+    try {
+      if (!lyricSheetIndexLoaded || sheetIndexError) {
+        throw new Error("Could not verify lyric sheet availability. Try again when online.");
+      }
+      if (setSongs.length !== selectedSetData.songIds.length) {
+        throw new Error("Some songs in this set are missing from the catalog.");
+      }
+
+      const sheets = await Promise.all(
+        setSongs.map((setSong) => loadLyricSheet(setSong.id)),
+      );
+      const missingSheets = setSongs.filter(
+        (setSong, index) =>
+          lyricSheetIds.includes(setSong.id) && !sheets[index],
+      );
+      if (missingSheets.length > 0) {
+        throw new Error(
+          `Could not download lyrics for ${missingSheets.map((item) => item.title).join(", ")}.`,
+        );
+      }
+
+      await saveOfflinePerformanceSet({
+        id: selectedSetData.id,
+        set: selectedSetData,
+        songIds: selectedSetData.songIds,
+        songs: setSongs,
+        lyricSheets: Object.fromEntries(
+          setSongs
+            .map((setSong, index) => [setSong.id, sheets[index]])
+            .filter(([, sheet]) => sheet),
+        ),
+        noLyricSheetSongIds: setSongs
+          .filter((_, index) => !sheets[index])
+          .map((setSong) => setSong.id),
+      });
+      setOfflineSets(await getOfflinePerformanceSets());
+    } catch (error) {
+      setOfflineError(error.message);
+    } finally {
+      setOfflineAction(false);
+    }
+  };
+
+  const handleRemoveOfflineSet = async () => {
+    if (!selectedSetData) return;
+    setOfflineAction(true);
+    setOfflineError(null);
+    try {
+      await removeOfflinePerformanceSet(selectedSetData.id);
+      setOfflineSets(await getOfflinePerformanceSets());
+    } catch (error) {
+      setOfflineError(error.message);
+    } finally {
+      setOfflineAction(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-base-200">
       <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10">
@@ -280,7 +369,7 @@ export function PerformanceView({
         )}
         {setDatabaseError && (
           <div className="alert alert-warning mb-4" role="status">
-            Supabase setlists unavailable; using JSON setlists. {setDatabaseError}
+            Supabase setlists unavailable; using local setlist data. {setDatabaseError}
           </div>
         )}
         {sheetIndexError && (
@@ -290,6 +379,11 @@ export function PerformanceView({
         )}
         {initialSongError && (
           <div className="alert alert-warning mb-4">{initialSongError}</div>
+        )}
+        {offlineError && (
+          <div className="alert alert-error mb-4" role="alert">
+            Offline setlist: {offlineError}
+          </div>
         )}
         {setLoading || songsLoading ? (
           <div className="flex justify-center py-16">
@@ -388,6 +482,45 @@ export function PerformanceView({
                 {song.musicalDetails?.key}
               </p>
             </div>
+
+            {!isIndividualSong && selectedSetData && (
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-base-100 p-4 shadow-sm">
+                <div>
+                  <p className="font-semibold">
+                    {savedOfflineSet ? "Saved for offline use" : "Offline access"}
+                  </p>
+                  <p className="text-sm text-base-content/60">
+                    Saves this set and its lyrics on this device. Chart PDFs are not downloaded.
+                    {savedOfflineSet?.savedAt &&
+                      ` Updated ${new Date(savedOfflineSet.savedAt).toLocaleString()}.`}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    className="btn btn-outline btn-sm"
+                    onClick={() => void handleSaveOfflineSet()}
+                    disabled={offlineAction || !lyricSheetIndexLoaded}
+                  >
+                    {offlineAction ? (
+                      <span className="loading loading-spinner loading-sm" />
+                    ) : (
+                      <Download className="size-4" />
+                    )}
+                    {savedOfflineSet ? "Update offline copy" : "Save for offline"}
+                  </button>
+                  {savedOfflineSet && (
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => void handleRemoveOfflineSet()}
+                      disabled={offlineAction}
+                      aria-label={`Remove ${selectedSetLabel} offline copy`}
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
             <article key={song.id} className="card bg-base-100 shadow-sm">
               <div className="card-body gap-5">

@@ -132,6 +132,10 @@ Sign in as an editor from the catalog page to add, edit, and delete songs, or cr
 
 Run `supabase/schema.sql` to create the `songs` and `setlists` tables and editor policies alongside the lyric-sheet schema. Existing JSON data does not need to be imported: it remains the default layer, and edits are saved as database overrides.
 
+### Offline Performance Mode
+
+After opening the site online once, use Performance Mode's **Save for offline** button to store the selected performance set, its song details, and available lyric sheets on that browser and device. Select **Update offline copy** after online changes, or remove the saved copy with the trash button. The app shell and default setlists are cached automatically; chart PDFs and audio are not downloaded. Offline copies are local to the browser and are not synced between devices.
+
 ### Performance Lyric Sheets
 
 Select **Open Performance Mode** to navigate performance setlists with Previous/Next buttons, the left/right arrow keys, or the set-list drawer. Switch between the Lyrics and Charts views without leaving the current song; charts use the song's existing `chartPdfUrl` resource and render as scrollable pages, with an option to open the PDF in a new tab. Multiple chart URLs can be selected within the Charts view. A metronome remains available above either view, defaults to a song's BPM when that value is a single tempo, and accents beat one in 4/4. Adjust the tempo with the BPM input, +/- controls, or Tap; changing tempo stops playback until restarted, and changing songs also stops playback. Ambiguous catalog tempos (such as ranges or slash-separated values) are shown as notes and require a playable tempo to be entered or tapped in. The metronome's tempo adjustment is temporary and does not change the catalog. Since the app fetches chart PDFs for rendering, configure the S3 bucket's CORS policy to allow GET requests from the deployed app origin.

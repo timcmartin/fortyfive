@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { SET_OPTIONS } from "@/lib/sets";
+import { getOfflinePerformanceSets } from "@/lib/offlinePerformance";
 
 function validateSet(record) {
   if (
@@ -62,6 +63,19 @@ function overlayDatabaseSets(staticSets, records) {
   );
 }
 
+function overlayOfflineSets(sets, offlineSets) {
+  const setsById = new Map(sets.map((set) => [set.id, set]));
+  for (const offlineSet of [...offlineSets].sort(
+    (first, second) => Date.parse(first.savedAt) - Date.parse(second.savedAt),
+  )) {
+    setsById.set(offlineSet.set.id, offlineSet.set);
+  }
+  return [...setsById.values()].sort(
+    (first, second) =>
+      first.position - second.position || first.label.localeCompare(second.label),
+  );
+}
+
 export function useSets(userId) {
   const [sets, setSets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -73,8 +87,13 @@ export function useSets(userId) {
     const loadSets = async () => {
       try {
         const staticSets = await loadStaticSets();
+        const offlineSets = await getOfflinePerformanceSets();
+        const setsWithOfflineContent = overlayOfflineSets(
+          staticSets,
+          offlineSets,
+        );
         if (!supabase) {
-          if (active) setSets(staticSets);
+          if (active) setSets(setsWithOfflineContent);
           return;
         }
 
@@ -83,10 +102,14 @@ export function useSets(userId) {
             .from("setlists")
             .select("set_id,name,kind,song_ids,position,deleted");
           if (queryError) throw queryError;
-          if (active) setSets(overlayDatabaseSets(staticSets, data));
+          if (active) {
+            setSets(
+              overlayDatabaseSets(setsWithOfflineContent, data),
+            );
+          }
         } catch (databaseLoadError) {
           if (!active) return;
-          setSets(staticSets);
+          setSets(setsWithOfflineContent);
           setDatabaseError(databaseLoadError.message);
         }
       } catch (loadError) {
